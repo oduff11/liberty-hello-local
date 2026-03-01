@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="Liberty Hello World Server">
+
+    <featureManager>
+        <!--
+            restfulWS-3.1 is the Jakarta REST 3.1 feature (Jakarta EE 10).
+            This is the only feature needed to serve a REST endpoint.
+        -->
+        <feature>restfulWS-3.1</feature>
+    </featureManager>
+
+    <!--
+        The server listens on port 9080.
+        Your endpoint will be at: http://localhost:9080/liberty-hello/api/hello
+    -->
+    <httpEndpoint id="defaultHttpEndpoint"
+                  host="*"
+                  httpPort="9080"
+                  httpsPort="9443" />
+
+    <!--
+        Tells Liberty which WAR file to deploy.
+        The location value matches the finalName in pom.xml.
+    -->
+    <webApplication location="liberty-hello.war" contextRoot="/liberty-hello" />
+
+</server>
